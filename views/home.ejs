@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Reset & base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #fafafa;
+            color: #333;
+            padding: 20px;
+        }
+
+        /* Profile heading */
+        h1 {
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        /* Buttons */
+        button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        button:first-of-type {
+            background-color: #0095f6;
+            color: #fff;
+        }
+
+        button:last-of-type {
+            background-color: #e4e6eb;
+            color: #333;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        /* Followers section */
+        p {
+            margin: 15px 0;
+            font-size: 15px;
+        }
+
+        p span {
+            font-weight: bold;
+        }
+        /* container  */
+        .container{
+            display: inline-block;
+            border: 2px solid black;
+            padding: 10px;
+            border-radius: 5px;
+           
+        }
+        /* Divider */
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+
+        /* Posts container */
+        body > img {
+            display: block;
+        }
+
+        /* Post styling */
+        img {
+            width: 100%;
+            max-width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+        }
+
+        img + p {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* Likes & comments text */
+        img + p {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 22px;
+            }
+
+            img {
+                max-width: 100%;
+                height: auto;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <h1>this pages belongs to @ <%= user.name %> </h1>
+    <button>follow</button> &nbsp; &nbsp; <button>message</button>
+    <p>
+        followers : <%= user.followers %>
+        following : <%= user.following %>
+    </p>
+    <hr>
+    <% for (let post of user.posts) { %>
+            <div class="container">
+                <img src=" <%= post.image %> " alt="some image">
+                <p>
+                    like: <%= post.likes %>
+                        comment : <%= post.comments %>
+                </p>
+            </div>
+            
+    <% } %>    
+</body>
+</html>
